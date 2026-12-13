@@ -7,3 +7,6 @@ LEARNING DIARY, FULL-STACK MODULE
 
 ### 13.12.2026
 I reviewed the course requirements and structure om Moodle. I set up my environment by installing Node.js and Git. After that, I initialized a public Git repository on GitHub, configured `.gitignore`, and created `Coursework` and `Project` folders.
+
+### 14.12.2026
+I started learning Node.js based on the tutorial materials. I learned how Node.js runs JavaScript outside the browser, initialized a project with `npm init -y` to create package.json. I practised splitting code into separete files using `export` and `import`.
