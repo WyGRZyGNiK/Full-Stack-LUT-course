@@ -13,3 +13,6 @@ I started learning Node.js based on the tutorial materials. I learned how Node.j
 
 ### 15.12.2026
 I completed Node.js. I built a pure Node.js HTTP server using the `http` module. I also learned how to serve HTML files asynchronously from disk using `fs/promises` and implement event-driven patterns with `EventEmitter` from the `events` module.
+
+**MongoDB Fundamentals**
+I learned how document databases differ from SQL tables by storing flexible JSON-like documents. I set up a free MongoDB Atlas cloud cluster, configured database and connected my Node.js scripts using the `mongodb` driver and a `.env` file. I practiced full CRUD operations along with operators like `$gt`, `$set`, `$inc`, and the `upsert` option.
