@@ -10,3 +10,6 @@ I reviewed the course requirements and structure om Moodle. I set up my environm
 
 ### 14.12.2026
 I started learning Node.js based on the tutorial materials. I learned how Node.js runs JavaScript outside the browser, initialized a project with `npm init -y` to create package.json. I practised splitting code into separete files using `export` and `import`.
+
+### 15.12.2026
+I completed Node.js. I built a pure Node.js HTTP server using the `http` module. I also learned how to serve HTML files asynchronously from disk using `fs/promises` and implement event-driven patterns with `EventEmitter` from the `events` module.
