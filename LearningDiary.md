@@ -16,3 +16,7 @@ I completed Node.js. I built a pure Node.js HTTP server using the `http` module.
 
 **MongoDB Fundamentals**
 I learned how document databases differ from SQL tables by storing flexible JSON-like documents. I set up a free MongoDB Atlas cloud cluster, configured database and connected my Node.js scripts using the `mongodb` driver and a `.env` file. I practiced full CRUD operations along with operators like `$gt`, `$set`, `$inc`, and the `upsert` option.
+
+### 27.12.2026
+**Express.js Fundamentals**
+I built a CRUD REST API using Express.js. I practiced handling HTTP methods (`GET`, `POST`, `PUT`, `DELETE`), route parameters (`req.params`), and request body parsing with `express.json()`. I reconstruct the aplication into a modular architecture using `express.Router()`, separated route definitions from business logic using controllers, and implemented custom middleware.
