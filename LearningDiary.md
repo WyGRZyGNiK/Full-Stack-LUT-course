@@ -20,3 +20,7 @@ I learned how document databases differ from SQL tables by storing flexible JSON
 ### 27.12.2026
 **Express.js Fundamentals**
 I built a CRUD REST API using Express.js. I practiced handling HTTP methods (`GET`, `POST`, `PUT`, `DELETE`), route parameters (`req.params`), and request body parsing with `express.json()`. I reconstruct the aplication into a modular architecture using `express.Router()`, separated route definitions from business logic using controllers, and implemented custom middleware.
+
+### 28.12.2026
+**React Fundamentals**
+I created a Task Tracker single-page application using React and Vite. I broke the UI into reusable functional components (`Header`, `Button`, `Tasks`, `Task`, `AddTask`, `Footer`, `About`). I practiced state management with `useState`, controlled form inputs, conditional rendering, and effects with `useEffect` to keep tasks in `localStorage`. Finally, I implemented routing using `react-router-dom`. 
