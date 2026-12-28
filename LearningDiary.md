@@ -24,3 +24,9 @@ I built a CRUD REST API using Express.js. I practiced handling HTTP methods (`GE
 ### 28.12.2026
 **React Fundamentals**
 I created a Task Tracker single-page application using React and Vite. I broke the UI into reusable functional components (`Header`, `Button`, `Tasks`, `Task`, `AddTask`, `Footer`, `About`). I practiced state management with `useState`, controlled form inputs, conditional rendering, and effects with `useEffect` to keep tasks in `localStorage`. Finally, I implemented routing using `react-router-dom`. 
+
+**MERN Example Project**
+I finished the example MERN project (Goal Setter) and connected everything from the earlier modules into one app.
+First, I built the backend with Express and Mongoose so I could save goals in MongoDB Atlas. I had a small problem with my IP address, because it was blocked by MongoDB, so I had to update the IP settings there. After that, I added register and login. I used `bcriptjs` to hide passwords in the database and JWT tokens so each user can see, add, and delete only their own goals.
+Next I built a simple frontend in React with Login, Register, and Dashboard pages and connected it to the backend using `fetch`. I saved the user data in `localStorage` so the user stays logged in after refreshing the page. I made a small typo at the begining, so finding the mistake took me a while.
+Putting everything together into one project showed me how complicated the structure of these apps really is. Splitting everything into many separate files and folders on both the backend and frontedn, plus passing props down the component tree in React, made it really hard to follow how all parts connect.
