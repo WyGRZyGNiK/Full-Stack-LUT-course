@@ -145,10 +145,13 @@ function Dashboard({ user }) {
         window.scrollTo({ top: 0, behavior: 'smooth'});
     };
 
+    //collapse multiple spaces to match the search
+    const normalizeText = (text) => text.trim().replace(/\s+/g, ' ').toLowerCase();
+
     //filter workouts
     const filteredWorkouts = workouts.filter((item) => {
         const matchesGroup = selectedGroup === 'All' || item.muscleGroup === selectedGroup;
-        const matchesSearch = item.exercise.toLowerCase().includes(searchQuery.trim().toLowerCase());
+        const matchesSearch = normalizeText(item.exercise).includes(normalizeText(searchQuery));
         return matchesGroup && matchesSearch;
     });
 

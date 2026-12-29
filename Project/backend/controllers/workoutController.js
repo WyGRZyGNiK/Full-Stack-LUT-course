@@ -1,6 +1,8 @@
 import mongoose from 'mongoose';
 import Workout, { MUSCLE_GROUPS } from '../models/workoutModel.js';
 
+const cleanText = (text) => text.trim().replace(/\s+/g, ' ');
+
 // @desc Get workouts for logged-in user
 // @route GET /api/workouts
 export const getWorkouts = async (req, res) =>{
@@ -46,7 +48,7 @@ export const setWorkout = async (req, res) => {
 
     const workout = await Workout.create({
         user: req.user.id,
-        exercise,
+        exercise: cleanText(exercise),
         muscleGroup,
         sets: setsNum,
         reps: repsNum,
@@ -80,7 +82,7 @@ export const updateWorkout = async (req,res) => {
     const { exercise, muscleGroup, sets, reps, weight, notes } = req.body || {};
 
     const updatedData = {
-        exercise: exercise !== undefined ? exercise : workout.exercise,
+        exercise: exercise !== undefined ? cleanText(exercise) : workout.exercise,
         muscleGroup: muscleGroup !== undefined ? muscleGroup : workout.muscleGroup,
         sets: sets !== undefined && sets !== '' ? Number(sets) : workout.sets,
         reps: reps !== undefined && reps !== '' ? Number(reps) : workout.reps,
