@@ -1,4 +1,4 @@
-# Full-Stack-LUT-course
+# Full-Stack-LUT-course Szymon Jucha
 
 This repository contains my coursework exercises, learning diary, and final MERN project.
 
