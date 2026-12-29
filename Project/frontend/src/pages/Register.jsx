@@ -51,7 +51,7 @@ function Register({ user, setUser }) {
             localStorage.setItem('user', JSON.stringify(data));
             setUser(data);
             navigate('/');
-        } catch {
+        } catch{
             setError('Server error');
         }
     };
