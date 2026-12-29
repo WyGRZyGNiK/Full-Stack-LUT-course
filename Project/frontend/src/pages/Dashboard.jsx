@@ -166,6 +166,7 @@ function Dashboard({ user }) {
             {error && <p className="error">{error}</p>}
 
             <WorkoutForm
+                key={editingWorkout ? editingWorkout._id : 'new'}
                 onAdd={addWorkout}
                 onUpdate={updateWorkout}
                 editingWorkout={editingWorkout}

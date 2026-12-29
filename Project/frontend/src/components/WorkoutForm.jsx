@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 const MUSCLE_GROUPS = ['Chest', 'Back', 'Legs', 'Shoulders', 'Arms', 'Core'];
 
@@ -12,23 +12,19 @@ const initialForm = {
 };
 
 function WorkoutForm({ onAdd, onUpdate, editingWorkout, onCancelEdit }){
-    const [formData, setFormData] = useState(initialForm);
-
     //fill form to edit, or reset
-    useEffect(() => {
-        if (editingWorkout) {
-            setFormData({
+    const [formData, setFormData] = useState(() =>
+        editingWorkout
+            ? {
                 exercise: editingWorkout.exercise,
                 muscleGroup: editingWorkout.muscleGroup,
                 sets: String(editingWorkout.sets),
                 reps: String(editingWorkout.reps),
                 weight: String(editingWorkout.weight),
                 notes: editingWorkout.notes || '',
-            });
-        } else {
-            setFormData(initialForm);
-        }
-    }, [editingWorkout]);
+            }
+            : initialForm
+    );
 
     const onChange = (e) => {
         setFormData((prev) => ({

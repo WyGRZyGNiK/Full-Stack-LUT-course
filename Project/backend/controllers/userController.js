@@ -51,6 +51,11 @@ export const registerUser = async (req, res) => {
 export const loginUser = async (req, res) => {
     const { email, password } = req.body || {};
 
+    if(!email || !password){
+        res.status(400);
+        throw new Error('Please provide email and password');
+    }
+
     const user = await User.findOne({ email });
 
     if (user && (await bcrypt.compare(password, user.password))) {
@@ -67,7 +72,7 @@ export const loginUser = async (req, res) => {
 };
 
 // @desc Get logged-in user data
-// @route GET /apip/useres/me
+// @route GET /api/useres/me
 export const getMe = async (req, res) => {
     res.status(200).json(req.user);
 };

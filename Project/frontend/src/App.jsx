@@ -18,8 +18,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Dashboard user={user} />} />
         <Route path="/login" element={<Login user={user} setUser={setUser} />} />
-        <Route path="/register" element={<Register user={user} setUser={setUser} />}
-        />
+        <Route path="/register" element={<Register user={user} setUser={setUser} />} />
       </Routes>
     </Router>
   );

@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import Workout, { MUSCLE_GROUPS } from '../models/workoutModel.js';
 
-const cleanText = (text) => text.trim().replace(/\s+/g, ' ');
+const cleanText = (text) => typeof text === 'string' ? text.trim().replace(/\s+/g, ' ') : '';
 
 // @desc Get workouts for logged-in user
 // @route GET /api/workouts
@@ -53,7 +53,7 @@ export const setWorkout = async (req, res) => {
         sets: setsNum,
         reps: repsNum,
         weight: weightNum,
-        notes: notes || '',
+        notes: cleanText(notes) || '',
     });
 
     res.status(201).json(workout);
@@ -87,7 +87,7 @@ export const updateWorkout = async (req,res) => {
         sets: sets !== undefined && sets !== '' ? Number(sets) : workout.sets,
         reps: reps !== undefined && reps !== '' ? Number(reps) : workout.reps,
         weight: weight !== undefined && weight !== '' ? Number(weight) : workout.weight,
-        notes: notes !== undefined ? notes : workout.notes,
+        notes: notes !== undefined ? cleanText(notes) : workout.notes,
     };
 
     if (!updatedData.exercise || !updatedData.exercise.trim()) {
