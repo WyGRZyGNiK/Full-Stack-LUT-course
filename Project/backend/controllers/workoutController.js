@@ -119,7 +119,7 @@ export const updateWorkout = async (req,res) => {
         { new: true, runValidators: true }
     );
 
-    res.status(200).json(updateWorkout);
+    res.status(200).json(updatedWorkout);
 };
 
 // @desc Delete a workout entry

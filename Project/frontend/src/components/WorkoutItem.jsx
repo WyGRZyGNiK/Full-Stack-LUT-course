@@ -1,4 +1,4 @@
-function WorkoutItem({ workout, onDelete }){
+function WorkoutItem({ workout, onEdit, onDelete }){
     const volume = workout.sets*workout.reps*workout.weight;
     const dateLabel = new Date(workout.createdAt).toLocaleDateString();
 
@@ -19,7 +19,14 @@ function WorkoutItem({ workout, onDelete }){
                 {workout.notes && <p className="workout-notes">{workout.notes}</p>}
             </div>
 
-            <button onClick={() => onDelete(workout._id)}>Delete</button>
+            <div className="card-actions">
+                <button className="btn-secondary" onClick={() => onEdit(workout)}>
+                    Edit
+                </button>
+                <button className="btn-delete" onClick={() => onDelete(workout._id)}>
+                    Delete
+                </button>
+            </div>
         </div>
     );
 }

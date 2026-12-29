@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 const MUSCLE_GROUPS = ['Chest', 'Back', 'Legs', 'Shoulders', 'Arms', 'Core'];
 
@@ -11,8 +11,24 @@ const initialForm = {
     notes: '',
 };
 
-function WorkoutForm({ onAdd }){
+function WorkoutForm({ onAdd, onUpdate, editingWorkout, onCancelEdit }){
     const [formData, setFormData] = useState(initialForm);
+
+    //fill form to edit, or reset
+    useEffect(() => {
+        if (editingWorkout) {
+            setFormData({
+                exercise: editingWorkout.exercise,
+                muscleGroup: editingWorkout.muscleGroup,
+                sets: String(editingWorkout.sets),
+                reps: String(editingWorkout.reps),
+                weight: String(editingWorkout.weight),
+                notes: editingWorkout.notes || '',
+            });
+        } else {
+            setFormData(initialForm);
+        }
+    }, [editingWorkout]);
 
     const onChange = (e) => {
         setFormData((prev) => ({
@@ -36,7 +52,7 @@ function WorkoutForm({ onAdd }){
             notes: formData.notes.trim(),
         };
 
-        const success = await onAdd(payload);
+        const success = editingWorkout ? await onUpdate(editingWorkout._id, payload) : await onAdd(payload);
         if (success) {
             setFormData(initialForm);
         }
@@ -44,7 +60,7 @@ function WorkoutForm({ onAdd }){
 
     return (
         <section>
-            <h2>Add Workout</h2>
+            <h2>{editingWorkout ? 'Edit Workout' : 'Add Workout'}</h2>
             <form onSubmit={onSubmit}>
                 <input
                     type="text"
@@ -105,7 +121,20 @@ function WorkoutForm({ onAdd }){
                     onChange={onChange}
                 />
 
-                <button type="submit">Add Exercise</button>
+                <div className="form-actions">
+                    <button type="submit">
+                        {editingWorkout ? 'Save Changes' : 'Add Exercise'}
+                    </button>
+                    {editingWorkout && (
+                        <button
+                            type="button"
+                            className="btn-secondary"
+                            onClick={onCancelEdit}
+                        >
+                            Cancel
+                        </button>
+                    )}
+                </div>
             </form>
         </section>
     );
